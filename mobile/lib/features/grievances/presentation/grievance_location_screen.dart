@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../profile/saved_addresses/saved_addresses_controller.dart';
 import '../logic/grievance_controller.dart';
@@ -33,6 +34,22 @@ class _GrievanceLocationScreenState extends State<GrievanceLocationScreen> {
   void initState() {
     super.initState();
     _controller = widget.controller ?? GrievanceController.instance;
+    _autoDetectIfPermitted();
+  }
+
+  Future<void> _autoDetectIfPermitted() async {
+    if (_controller.draft.isLocationConfirmed) return;
+    try {
+      final permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.always ||
+          permission == LocationPermission.whileInUse) {
+        if (mounted) {
+          await _detectCurrentLocation();
+        }
+      }
+    } catch (_) {
+      // Ignore if platform channel is unavailable in tests
+    }
   }
 
   @override

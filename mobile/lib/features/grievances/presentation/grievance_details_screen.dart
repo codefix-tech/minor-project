@@ -55,6 +55,15 @@ class _GrievanceDetailsScreenState extends State<GrievanceDetailsScreen> {
       onMediaPicked: (name, bytes) {
         _controller.addAttachment(name, bytes: bytes);
       },
+      onGeoTaggedMediaPicked: (name, bytes, lat, lng, address) {
+        _controller.addAttachment(
+          name,
+          bytes: bytes,
+          latitude: lat,
+          longitude: lng,
+          address: address,
+        );
+      },
     );
   }
 

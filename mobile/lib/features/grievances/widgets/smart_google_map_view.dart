@@ -2,6 +2,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/theme/app_colors.dart';
 import '../models/grievance_model.dart';
 import 'live_map_view.dart';
@@ -43,7 +44,7 @@ class _SmartGoogleMapViewState extends State<SmartGoogleMapView> {
   late double _currentZoom;
 
   bool get _shouldUseFallback {
-    if (kIsWeb) return false;
+    if (kIsWeb) return !AppConfig.hasGoogleMapsKey;
     try {
       if (Platform.environment.containsKey('FLUTTER_TEST')) {
         return true;

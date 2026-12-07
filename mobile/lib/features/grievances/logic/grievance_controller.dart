@@ -3,6 +3,7 @@ import '../../notifications/logic/notification_controller.dart';
 import '../../notifications/models/notification_model.dart';
 import '../models/grievance_model.dart';
 import '../services/grievance_service.dart';
+import '../services/remote_grievance_service.dart';
 
 /// Form draft state accumulated during Screens 08, 09, 10, 11.
 class GrievanceDraft {
@@ -11,8 +12,8 @@ class GrievanceDraft {
     this.title = '',
     this.description = '',
     this.locationAddress = '',
-    this.latitude = 27.1025,
-    this.longitude = 93.6160,
+    this.latitude = 30.3165,
+    this.longitude = 78.0322,
     this.isLocationConfirmed = false,
     this.attachments = const [],
     this.attachmentBytes = const [],
@@ -61,7 +62,7 @@ class GrievanceDraft {
 /// Global/singleton or shared controller for grievance draft & tracking.
 class GrievanceController extends ChangeNotifier {
   GrievanceController({GrievanceService? service})
-      : _service = service ?? StubGrievanceService();
+      : _service = service ?? RemoteGrievanceService();
 
   static final GrievanceController instance = GrievanceController();
 
@@ -89,10 +90,30 @@ class GrievanceController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addAttachment(String path, {dynamic bytes}) {
-    final list = List<String>.from(_draft.attachments)..add(path);
+  void addAttachment(
+    String path, {
+    dynamic bytes,
+    double? latitude,
+    double? longitude,
+    String? address,
+  }) {
+    final taggedName = (latitude != null && longitude != null)
+        ? '$path [GPS: ${latitude.toStringAsFixed(5)}, ${longitude.toStringAsFixed(5)}]'
+        : path;
+    final list = List<String>.from(_draft.attachments)..add(taggedName);
     final bytesList = List<dynamic>.from(_draft.attachmentBytes)..add(bytes);
     _draft = _draft.copyWith(attachments: list, attachmentBytes: bytesList);
+
+    if (latitude != null && longitude != null && !_draft.isLocationConfirmed) {
+      _draft = _draft.copyWith(
+        locationAddress: (address != null && address.isNotEmpty)
+            ? address
+            : 'Dehradun, Uttarakhand (${latitude.toStringAsFixed(4)}° N, ${longitude.toStringAsFixed(4)}° E)',
+        latitude: latitude,
+        longitude: longitude,
+        isLocationConfirmed: true,
+      );
+    }
     notifyListeners();
   }
 

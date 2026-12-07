@@ -2,11 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_colors.dart';
+import '../services/location_service.dart';
+import '../services/places_service.dart';
 
 /// Shows modal bottom sheet allowing the citizen to pick an image from gallery or camera.
 Future<void> showGrievanceMediaPicker({
   required BuildContext context,
   required void Function(String fileName, Uint8List bytes) onMediaPicked,
+  void Function(String fileName, Uint8List bytes, double? lat, double? lng, String? address)? onGeoTaggedMediaPicked,
   void Function(String error)? onError,
 }) async {
   // Capture the outer scaffold context before opening sheet
@@ -120,11 +123,19 @@ Future<void> showGrievanceMediaPicker({
               ListTile(
                 leading: const Icon(Icons.camera_alt_outlined, color: AppColors.primary),
                 title: const Text(
-                  'Take a Photo',
+                  'Take Geo-Tagged Photo (Camera)',
                   style: TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
+                  ),
+                ),
+                subtitle: const Text(
+                  'Captures photo with live GPS coordinates',
+                  style: TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 11,
+                    color: AppColors.secondaryText,
                   ),
                 ),
                 onTap: () {
@@ -143,11 +154,33 @@ Future<void> showGrievanceMediaPicker({
                       );
                       if (file != null) {
                         final bytes = await file.readAsBytes();
-                        if (kDebugMode) {
-                          debugPrint('[GrievanceMediaPicker] Camera image captured: '
-                              '${file.name}, ${bytes.length} bytes');
+                        double? lat;
+                        double? lng;
+                        String? address;
+
+                        final gps = await const LocationService().getCurrentPosition();
+                        if (gps.isSuccess && gps.latitude != null && gps.longitude != null) {
+                          lat = gps.latitude;
+                          lng = gps.longitude;
+                          address = await PlacesService().reverseGeocode(lat!, lng!);
                         }
-                        onMediaPicked(file.name, bytes);
+
+                        if (onGeoTaggedMediaPicked != null) {
+                          onGeoTaggedMediaPicked(file.name, bytes, lat, lng, address);
+                        } else {
+                          onMediaPicked(file.name, bytes);
+                        }
+
+                        if (outerContext.mounted && lat != null && lng != null) {
+                          ScaffoldMessenger.of(outerContext).showSnackBar(
+                            SnackBar(
+                              backgroundColor: AppColors.success,
+                              content: Text(
+                                'Photo geo-tagged at ${lat.toStringAsFixed(4)}° N, ${lng.toStringAsFixed(4)}° E',
+                              ),
+                            ),
+                          );
+                        }
                       } else {
                         if (kDebugMode) {
                           debugPrint('[GrievanceMediaPicker] Camera capture cancelled.');

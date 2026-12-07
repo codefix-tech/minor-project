@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/network/api_client.dart';
 
 /// User profile domain entity.
 class UserProfile {
@@ -161,6 +162,20 @@ class StubProfileController extends ChangeNotifier implements ProfileController 
       }
     } catch (_) {
       // Handled silently during pure unit tests without services binding
+    }
+
+    // Sync with backend if authenticated
+    try {
+      final token = await ApiClient.getToken();
+      if (token != null && token.isNotEmpty) {
+        await ApiClient.put('/users/profile', {
+          'fullName': profile.fullName.trim(),
+          if (profile.email != null) 'email': profile.email!.trim(),
+          'district': profile.district.trim(),
+        });
+      }
+    } catch (_) {
+      // Keep local persistence if backend is unreachable
     }
 
     notifyListeners();

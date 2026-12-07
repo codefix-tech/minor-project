@@ -63,111 +63,103 @@ class PlacesService {
   String? _lastErrorMessage;
   String? get lastErrorMessage => _lastErrorMessage;
 
-  /// Curated regional civic database for Itanagar Capital Complex, Arunachal Pradesh.
+  /// Curated regional civic database for Dehradun, Uttarakhand.
   static const List<PlaceSuggestion> civicLandmarks = [
     PlaceSuggestion(
       id: 'civic-1',
-      name: 'Bank Tinali (Clock Tower)',
-      area: 'Commercial Hub',
-      fullAddress: 'Bank Tinali, VIP Road, Itanagar, Arunachal Pradesh',
-      latitude: 27.0984,
-      longitude: 93.6288,
+      name: 'Clock Tower (Ghanta Ghar)',
+      area: 'City Center, Rajpur Road',
+      fullAddress: 'Clock Tower, Rajpur Road, Dehradun, Uttarakhand 248001',
+      latitude: 30.3256,
+      longitude: 78.0437,
     ),
     PlaceSuggestion(
       id: 'civic-2',
-      name: 'Civil Secretariat',
-      area: 'Administrative Zone',
-      fullAddress: 'Civil Secretariat, Itanagar, Arunachal Pradesh',
-      latitude: 27.0935,
-      longitude: 93.6133,
+      name: 'Rajpur Road (Jakhan)',
+      area: 'Jakhan Commercial Zone',
+      fullAddress: 'Rajpur Road, Jakhan, Dehradun, Uttarakhand 248001',
+      latitude: 30.3650,
+      longitude: 78.0700,
     ),
     PlaceSuggestion(
       id: 'civic-3',
-      name: 'Ganga Lake (Gyakar Sinyi)',
-      area: 'Ganga Lake View Point',
-      fullAddress: 'Ganga Lake View Point, Ganga, Itanagar, Arunachal Pradesh',
-      latitude: 27.0867,
-      longitude: 93.5954,
+      name: 'ISBT Crossing (Clement Town)',
+      area: 'Transport & Highway Hub',
+      fullAddress: 'ISBT Crossing, Clement Town, Dehradun, Uttarakhand 248002',
+      latitude: 30.2689,
+      longitude: 78.0074,
     ),
     PlaceSuggestion(
       id: 'civic-4',
-      name: 'Heema Hospital Road',
-      area: 'Sector A, Medical Zone',
-      fullAddress: 'Heema Hospital Road, Sector A, Itanagar, Arunachal Pradesh',
-      latitude: 27.1051,
-      longitude: 93.6212,
+      name: 'Ballupur Chowk (GMS Road)',
+      area: 'Ballupur Junction',
+      fullAddress: 'Ballupur Chowk, GMS Road, Dehradun, Uttarakhand 248001',
+      latitude: 30.3340,
+      longitude: 78.0120,
     ),
     PlaceSuggestion(
       id: 'civic-5',
-      name: 'Daily Market Complex, Sector 12',
-      area: 'Daily Bazaar Area',
-      fullAddress: 'Market Complex, Sector 12, Itanagar, Arunachal Pradesh',
-      latitude: 27.1010,
-      longitude: 93.6190,
+      name: 'Paltan Bazar',
+      area: 'Main Market Area',
+      fullAddress: 'Paltan Bazar, Near Clock Tower, Dehradun, Uttarakhand 248001',
+      latitude: 30.3212,
+      longitude: 78.0410,
     ),
     PlaceSuggestion(
       id: 'civic-6',
-      name: 'Donyi Polo Airport Road',
-      area: 'Hollongi Terminal Road',
-      fullAddress: 'Donyi Polo Airport Road, Hollongi, Arunachal Pradesh',
-      latitude: 26.9950,
-      longitude: 93.6420,
+      name: 'Sahastradhara Road (IT Park)',
+      area: 'IT Park & Residential Zone',
+      fullAddress: 'Sahastradhara Road, IT Park, Dehradun, Uttarakhand 248001',
+      latitude: 30.3614,
+      longitude: 78.0816,
     ),
     PlaceSuggestion(
       id: 'civic-7',
-      name: 'Raj Bhavan Road',
-      area: 'VIP Hills, Itanagar',
-      fullAddress: 'Raj Bhavan Road, VIP Hills, Itanagar, Arunachal Pradesh',
-      latitude: 27.1120,
-      longitude: 93.6080,
+      name: 'Forest Research Institute (FRI)',
+      area: 'Chakrata Road, Kaulagarh',
+      fullAddress: 'Forest Research Institute, Chakrata Road, Dehradun, Uttarakhand 248006',
+      latitude: 30.3438,
+      longitude: 77.9996,
     ),
     PlaceSuggestion(
       id: 'civic-8',
-      name: 'Niti Vihar Main Road',
-      area: 'Residential Colony',
-      fullAddress: 'Niti Vihar Main Road, Itanagar, Arunachal Pradesh',
-      latitude: 27.0955,
-      longitude: 93.6250,
+      name: 'Dehradun Railway Station',
+      area: 'Prince Chowk, Station Road',
+      fullAddress: 'Dehradun Railway Station, Prince Chowk, Dehradun, Uttarakhand 248001',
+      latitude: 30.3143,
+      longitude: 78.0332,
     ),
     PlaceSuggestion(
       id: 'civic-9',
-      name: 'Chimpu Police Station',
-      area: 'NH-415 Highway Junction',
-      fullAddress: 'Chimpu Police Station, NH-415, Itanagar, Arunachal Pradesh',
-      latitude: 27.0720,
-      longitude: 93.6020,
+      name: 'Parade Ground',
+      area: 'Lansdowne Chowk',
+      fullAddress: 'Parade Ground, Dehradun, Uttarakhand 248001',
+      latitude: 30.3237,
+      longitude: 78.0487,
     ),
     PlaceSuggestion(
       id: 'civic-10',
-      name: 'Polo Park & Botanical Garden',
-      area: 'Naharlagun Hills',
-      fullAddress: 'Polo Park, Naharlagun, Arunachal Pradesh',
-      latitude: 27.1040,
-      longitude: 93.6880,
+      name: 'Prem Nagar Market',
+      area: 'Chakrata Road West',
+      fullAddress: 'Prem Nagar, Chakrata Road, Dehradun, Uttarakhand 248007',
+      latitude: 30.3333,
+      longitude: 77.9602,
     ),
     PlaceSuggestion(
       id: 'civic-11',
-      name: 'Naharlagun Railway Station',
-      area: 'Transport Hub',
-      fullAddress: 'Naharlagun Railway Station, Naharlagun, Arunachal Pradesh',
-      latitude: 27.1280,
-      longitude: 93.6920,
+      name: 'Mussoorie Diversion',
+      area: 'Malsi / Rajpur',
+      fullAddress: 'Mussoorie Diversion, Rajpur Road, Dehradun, Uttarakhand 248009',
+      latitude: 30.3821,
+      longitude: 78.0801,
     ),
     PlaceSuggestion(
       id: 'civic-12',
-      name: 'TRIHMS Hospital',
-      area: 'Medical College Zone',
-      fullAddress: 'Tomo Riba Institute (TRIHMS), Naharlagun, Arunachal Pradesh',
-      latitude: 27.1120,
-      longitude: 93.6840,
-    ),
-    PlaceSuggestion(
-      id: 'civic-13',
-      name: 'NERIST Campus, Nirjuli',
-      area: 'Education Hub',
-      fullAddress: 'NERIST Campus, Nirjuli, Arunachal Pradesh',
-      latitude: 27.1350,
-      longitude: 93.7420,
+      name: 'Doon Hospital (Gandhi Road)',
+      area: 'Medical Zone',
+      fullAddress: 'Government Doon Medical College Hospital, Dehradun, Uttarakhand 248001',
+      latitude: 30.3198,
+      longitude: 78.0376,
     ),
   ];
 
@@ -187,7 +179,7 @@ class PlacesService {
           'https://maps.googleapis.com/maps/api/place/autocomplete/json?'
           'input=${Uri.encodeComponent(cleanQuery)}&'
           'components=country:in&'
-          'location=27.1025,93.6160&radius=50000&'
+          'location=30.3165,78.0322&radius=50000&'
           'key=${AppConfig.googlePlacesApiKey}',
         );
 
@@ -429,9 +421,9 @@ class PlacesService {
     }
 
     if (closest != null && minDistance < 0.015) {
-      return 'Near ${closest.name}, ${closest.area}, Itanagar, Arunachal Pradesh';
+      return 'Near ${closest.name}, ${closest.area}, Dehradun, Uttarakhand';
     }
 
-    return 'Sector Road, Itanagar, Arunachal Pradesh (${latitude.toStringAsFixed(4)}° N, ${longitude.toStringAsFixed(4)}° E)';
+    return 'Dehradun, Uttarakhand (${latitude.toStringAsFixed(4)}° N, ${longitude.toStringAsFixed(4)}° E)';
   }
 }

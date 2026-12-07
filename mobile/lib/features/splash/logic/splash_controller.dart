@@ -1,15 +1,7 @@
 import 'package:flutter/foundation.dart';
+import '../../../core/network/api_client.dart';
 
 /// Handles splash-screen initialization logic.
-///
-/// Currently performs a placeholder authentication-state check.
-/// When a real auth service is integrated, replace [_checkAuthState]
-/// with actual credential / token validation.
-///
-/// TEMPORARY ROUTING PLACEHOLDER:
-/// [isAuthenticated] always returns `false` because no auth backend
-/// exists yet. This will route every launch to the Welcome Screen once
-/// that screen is built.
 class SplashController {
   /// Whether the app has finished its startup work.
   bool get isInitialized => _isInitialized;
@@ -19,32 +11,38 @@ class SplashController {
   bool? get isAuthenticated => _isAuthenticated;
   bool? _isAuthenticated;
 
-  /// Performs all genuine startup work:
-  /// 1. Pre-cache resources (if any).
-  /// 2. Check authentication state.
-  ///
-  /// Returns when initialization is done. Does NOT add artificial delays.
+  String? _activeRole;
+  String? get activeRole => _activeRole;
+
+  /// Performs startup initialization and checks stored session state.
   Future<void> initialize() async {
     try {
       await _checkAuthState();
       _isInitialized = true;
     } catch (e) {
-      // Log and surface the error; do not silently swallow.
       debugPrint('SplashController.initialize failed: $e');
-      _isInitialized = true; // Allow navigation so the user isn't stuck.
+      _isInitialized = true;
       _isAuthenticated = false;
     }
   }
 
-  /// TEMPORARY PLACEHOLDER — replace with real auth-state check.
-  ///
-  /// When a real auth service exists, this should:
-  /// - Read stored tokens / session.
-  /// - Validate token expiry or call a lightweight /me endpoint.
-  /// - Set [_isAuthenticated] accordingly.
   Future<void> _checkAuthState() async {
-    // TODO(auth): Replace with actual authentication-state check.
-    // No artificial delay is added; the future resolves immediately.
+    final token = await ApiClient.getToken();
+    if (token == null || token.isEmpty) {
+      _isAuthenticated = false;
+      return;
+    }
+
+    final profileRes = await ApiClient.get('/users/profile');
+    if (profileRes.success) {
+      _activeRole = await ApiClient.getActiveRole();
+      _isAuthenticated = true;
+      return;
+    }
+
+    if (profileRes.statusCode == 401) {
+      await ApiClient.clearSession();
+    }
     _isAuthenticated = false;
   }
 }

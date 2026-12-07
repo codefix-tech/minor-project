@@ -73,24 +73,16 @@ class _SplashScreenState extends State<SplashScreen>
     }
   }
 
-  /// Routes based on authentication state.
-  ///
-  /// TEMPORARY ROUTING PLACEHOLDER:
-  /// Neither the Welcome Screen nor authenticated landing exist yet.
-  /// Both routes push a minimal [_PlaceholderScreen] that states which
-  /// destination should appear. Replace with real named routes when
-  /// those screens are implemented.
   void _navigateAfterInit() {
     final bool authenticated = _controller.isAuthenticated ?? false;
 
     if (authenticated) {
-      // TODO(nav): Replace with route to authenticated landing screen.
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) => const _PlaceholderScreen(
-            destination: 'Authenticated Landing Screen',
-          ),
-        ),
+      final role = _controller.activeRole ?? 'CITIZEN';
+      final isOfficer = role == 'DEPARTMENT_OFFICER' ||
+          role == 'SENIOR_OFFICER' ||
+          role == 'ADMINISTRATOR';
+      Navigator.of(context).pushReplacementNamed(
+        isOfficer ? AppRouter.officerDashboard : AppRouter.home,
       );
     } else {
       // Navigates to Screen 02 — Welcome Screen
@@ -193,94 +185,6 @@ class _SplashScreenState extends State<SplashScreen>
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// TEMPORARY ROUTING PLACEHOLDER
-// ---------------------------------------------------------------------------
-/// Shown after splash when the target screen has not been built yet.
-/// As per Section 6 of the instructions:
-/// "If the user is unauthenticated, navigate to the Welcome Screen.
-///  If authentication is not yet implemented, use a clearly isolated
-///  temporary routing placeholder and document it."
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.destination});
-
-  final String destination;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.check_circle_outline,
-                size: 56,
-                color: AppColors.primary,
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Initialization Complete',
-                style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryText,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Startup check finished. User is unauthenticated.\n'
-                'Per Section 6 of specifications, routed to:\n"$destination"',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.secondaryText,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 28),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SplashScreen(autoNavigate: false),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.remove_red_eye_outlined, size: 18),
-                label: const Text(
-                  'View Splash Screen',
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

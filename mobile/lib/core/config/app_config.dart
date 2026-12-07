@@ -29,8 +29,8 @@ abstract final class AppConfig {
   /// Checks if a valid Google Places API key has been supplied.
   static bool get hasGooglePlacesKey => googlePlacesApiKey.trim().isNotEmpty;
 
-  /// Default region coordinates (Itanagar Capital Complex, Arunachal Pradesh)
-  static const double defaultLatitude = 27.1025;
-  static const double defaultLongitude = 93.6160;
+  /// Default region coordinates (Clock Tower, Dehradun, Uttarakhand)
+  static const double defaultLatitude = 30.3165;
+  static const double defaultLongitude = 78.0322;
   static const double defaultZoom = 15.0;
 }

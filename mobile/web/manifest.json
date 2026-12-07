@@ -1,11 +1,11 @@
 {
-    "name": "smart_grievance",
-    "short_name": "smart_grievance",
+    "name": "Smart Grievance Dehradun",
+    "short_name": "Smart Grievance",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F3EEE8",
+    "theme_color": "#17645F",
+    "description": "Report, track, and resolve civic grievances in Dehradun, Uttarakhand.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -26,9 +26,18 @@ class ApiClient {
   static const _userRolesListKey = 'sg_user_roles';
   static const _userDeptKey = 'sg_department_id';
 
+  static String? _inMemoryToken;
+
   static Future<String?> getToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_tokenKey);
+    if (_inMemoryToken != null) return _inMemoryToken;
+    try {
+      final prefs = await SharedPreferences.getInstance()
+          .timeout(const Duration(milliseconds: 50));
+      _inMemoryToken = prefs.getString(_tokenKey);
+      return _inMemoryToken;
+    } catch (_) {
+      return _inMemoryToken;
+    }
   }
 
   static Future<String> getActiveRole() async {
@@ -48,6 +57,7 @@ class ApiClient {
     List<String> roles = const ['CITIZEN'],
     String? departmentId,
   }) async {
+    _inMemoryToken = accessToken;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_tokenKey, accessToken);
     await prefs.setString(_refreshTokenKey, refreshToken);
@@ -59,6 +69,7 @@ class ApiClient {
   }
 
   static Future<void> clearSession() async {
+    _inMemoryToken = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
     await prefs.remove(_refreshTokenKey);
@@ -70,7 +81,11 @@ class ApiClient {
   static Future<Map<String, String>> _buildHeaders({bool includeAuth = true}) async {
     String? token;
     if (includeAuth) {
-      token = await getToken();
+      try {
+        token = await getToken();
+      } catch (_) {
+        token = null;
+      }
     }
     return {
       'Content-Type': 'application/json',
@@ -112,6 +127,19 @@ class ApiClient {
       final uri = Uri.parse('${AppConfig.apiBaseUrl}$endpoint');
       final response = await http
           .patch(uri, headers: headers, body: jsonEncode(body))
+          .timeout(const Duration(seconds: 10));
+      return _parseResponse(response);
+    } catch (e) {
+      return ApiResponse(success: false, message: 'Network error: $e', statusCode: 503);
+    }
+  }
+
+  static Future<ApiResponse<dynamic>> put(String endpoint, Map<String, dynamic> body) async {
+    try {
+      final headers = await _buildHeaders();
+      final uri = Uri.parse('${AppConfig.apiBaseUrl}$endpoint');
+      final response = await http
+          .put(uri, headers: headers, body: jsonEncode(body))
           .timeout(const Duration(seconds: 10));
       return _parseResponse(response);
     } catch (e) {
